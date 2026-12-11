@@ -5,6 +5,7 @@
 //   { scenario: string, isCustom?: boolean, level: "A1".."C2", calm?: boolean,
 //     history: { role: "user" | "assistant", content: string }[] }
 // Response: { reply: string, translation: string, corrections: { said, better, why }[], finished: boolean }
+// When today's Mia time is used up: HTTP 429 { error: "daily_limit", plan, limitMinutes }.
 // Corrections are also saved to the user's mistake notebook.
 
 import Anthropic from 'npm:@anthropic-ai/sdk@1.20.0';
@@ -80,6 +81,13 @@ Deno.serve(async (req) => {
   const level = body.level && LEVEL_STYLE[body.level] ? body.level : 'A2';
   const history = (body.history ?? []).slice(-30).map((m) => ({ role: m.role, content: String(m.content).slice(0, 2000) }));
   if (!scenario) return json({ error: 'scenario required' }, 400);
+
+  // Daily limit (Free 5, Plus 10, Pro 20 minutes; one reply counts as 30 seconds). See 0003_mia_daily_limit.sql.
+  const { data: usage, error: usageError } = await supabase.rpc('use_mia_reply').single<{ allowed: boolean; used: number; reply_limit: number }>();
+  if (usageError || !usage) return json({ error: 'usage check failed' }, 500);
+  if (!usage.allowed) {
+    return json({ error: 'daily_limit', plan, limitMinutes: usage.reply_limit / 2 }, 429);
+  }
 
   const system = [
     'You are Mia, a warm, patient English conversation partner in the Polyvo app. The learner is a Turkish speaker.',

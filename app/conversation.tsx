@@ -7,7 +7,7 @@ import { speechRecognition, useSpeechEvent } from '@/lib/speech';
 import { Screen } from '@/components/Screen';
 import { Muted, Toggle } from '@/components/ui';
 import { cafeScript, scenarios, user } from '@/data/mock';
-import { askMia, MiaCorrection, MiaMessage } from '@/lib/mia';
+import { askMia, MiaCorrection, MiaDailyLimitError, MiaMessage } from '@/lib/mia';
 import { useSession } from '@/lib/session';
 import { isBackendConfigured } from '@/lib/supabase';
 import { colors, fonts, radius } from '@/theme';
@@ -49,8 +49,16 @@ export default function Conversation() {
       setLines([...withCorrections, { who: 'ai', text: turn.reply, tr: turn.translation }]);
       setFinished(turn.finished);
       Speech.speak(turn.reply, { language: 'en-US', rate: user.level <= 'A2' ? 0.85 : 1 });
-    } catch {
-      setError('Mia şu an cevap veremedi. Tekrar dene.');
+    } catch (e) {
+      if (e instanceof MiaDailyLimitError) {
+        setError(
+          e.plan === 'pro'
+            ? `Bugünkü ${e.limitMinutes} dakikalık Mia süren doldu. Yarın yeniden konuşabilirsin.`
+            : `Bugünkü ${e.limitMinutes} dakikalık Mia süren doldu. Yarın devam edebilir ya da daha fazla süre için planını yükseltebilirsin.`,
+        );
+      } else {
+        setError('Mia şu an cevap veremedi. Tekrar dene.');
+      }
     } finally {
       setThinking(false);
     }
