@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 import { Screen } from '@/components/Screen';
 import { Button, Card, Muted, Title } from '@/components/ui';
-import { groups, isLevelUnlocked, LevelCode, user } from '@/data/mock';
+import { groups, isLevelUnlocked, LevelCode, tandemPartner as tp, user } from '@/data/mock';
 import { colors, fonts, radius } from '@/theme';
 
 const TABS: LevelCode[] = ['A1', 'A2', 'B1', 'B2'];
@@ -12,6 +12,7 @@ const TABS: LevelCode[] = ['A1', 'A2', 'B1', 'B2'];
 export default function Groups() {
   const [level, setLevel] = useState<LevelCode>(user.level);
   const [joined, setJoined] = useState<Record<string, boolean>>({ g2: true });
+  const [matched, setMatched] = useState(false);
   const unlocked = isLevelUnlocked(level, user.level);
   const list = groups.filter((g) => g.level === level);
 
@@ -19,6 +20,25 @@ export default function Groups() {
     <Screen>
       <Title>Gruplar</Title>
       <Muted>Gruplar seviyeye göre. Kendi seviyendeki gruplara katılırsın, seviye atlayınca yenileri açılır.</Muted>
+
+      <View style={styles.tandem}>
+        <Text style={styles.tKicker}>TANDEM PARTNER</Text>
+        <View style={styles.row}>
+          <View style={styles.tAvatar}>
+            <Text style={styles.tAvatarText}>{tp.name[0]}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.tName}>{tp.name} · {tp.country}</Text>
+            <Text style={styles.tSub}>Ana dili {tp.native}, {tp.learning} öğreniyor · %{tp.match} uyum</Text>
+          </View>
+        </View>
+        <Text style={styles.tBody}>
+          {matched
+            ? 'Eşleştiniz! İlk görüşme yarın 20:00. 15 dakika İngilizce, 15 dakika Türkçe konuşacaksınız.'
+            : 'Sen ona Türkçe, o sana İngilizce öğretsin. 15 dakika İngilizce, 15 dakika Türkçe sesli görüşme.'}
+        </Text>
+        <Button label={matched ? 'Görüşme takvimine eklendi' : 'Sarah ile eşleş'} variant="inverse" onPress={() => setMatched(true)} />
+      </View>
 
       <View style={styles.segment} accessibilityRole="tablist">
         {TABS.map((l) => {
@@ -79,6 +99,13 @@ export default function Groups() {
 }
 
 const styles = StyleSheet.create({
+  tandem: { backgroundColor: colors.navy, borderRadius: radius.lg, padding: 16, gap: 10 },
+  tKicker: { fontFamily: fonts.bold, fontSize: 12, letterSpacing: 1, color: '#BFD4F7' },
+  tAvatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
+  tAvatarText: { fontFamily: fonts.bold, fontSize: 16, color: colors.navy },
+  tName: { fontFamily: fonts.bold, fontSize: 15, color: colors.white },
+  tSub: { fontFamily: fonts.body, fontSize: 12, color: '#DCE7FA' },
+  tBody: { fontFamily: fonts.body, fontSize: 13, lineHeight: 19, color: '#DCE7FA' },
   segment: { flexDirection: 'row', gap: 6, backgroundColor: colors.blueSoft, padding: 4, borderRadius: 12 },
   segBtn: { flex: 1, minHeight: 38, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   segActive: { backgroundColor: colors.surface, shadowColor: '#0F1B2D', shadowOpacity: 0.12, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },

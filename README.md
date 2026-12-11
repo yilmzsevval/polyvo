@@ -2,6 +2,13 @@
 
 Konuşarak dil öğrenme uygulaması. İlk dil İngilizce; seviyeler CEFR (A1–C2), yapay zekâ ile sesli konuşma pratiği, seviyeye göre gruplar, hatırlatmalar. iOS ve Android için React Native + Expo ile yazılır.
 
+## Polyvo'yu farklı kılanlar
+
+- **Kendi senaryonu yaz** (`app/(tabs)/speak.tsx`, `app/conversation.tsx`): gerçek hayattaki bir durumu yaz, Mia canlandırsın.
+- **Hata defteri** (`app/mistakes.tsx`): kendi konuşmalarındaki hatalardan kişisel tekrar kartları.
+- **Sesli günlük** (`app/journal.tsx`): günde 1 dakika konuş, ilk kaydınla bugünkünü karşılaştır.
+- **Tandem partner** (`app/(tabs)/groups.tsx`): ana dili İngilizce olup Türkçe öğrenen biriyle karşılıklı pratik.
+
 ## Çalıştırma
 
 ```bash

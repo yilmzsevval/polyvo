@@ -31,6 +31,9 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="conversation" />
+        <Stack.Screen name="mistakes" />
+        <Stack.Screen name="journal" />
       </Stack>
     </>
   );

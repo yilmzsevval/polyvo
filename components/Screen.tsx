@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
 import { colors, fonts } from '@/theme';
 import { user } from '@/data/mock';
+import { BackHeader } from '@/components/BackHeader';
 
 export function AppHeader() {
   return (
@@ -27,10 +28,10 @@ export function AppHeader() {
   );
 }
 
-export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
+export function Screen({ children, scroll = true, back }: { children: ReactNode; scroll?: boolean; back?: string }) {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <AppHeader />
+      {back ? <BackHeader title={back} /> : <AppHeader />}
       {scroll ? (
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           {children}

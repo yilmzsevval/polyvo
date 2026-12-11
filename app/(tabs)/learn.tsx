@@ -40,7 +40,7 @@ export default function Learn() {
         <Button label="Derse devam et" variant="inverse" style={{ marginTop: 4 }} />
       </View>
 
-      <Pressable accessibilityRole="button" onPress={() => router.navigate('/speak')} style={({ pressed }) => [styles.task, pressed && { opacity: 0.85 }]}>
+      <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/conversation', params: { id: 'cafe' } })} style={({ pressed }) => [styles.task, pressed && { opacity: 0.85 }]}>
         <View style={styles.taskIcon}>
           <SymbolView name={{ ios: 'mic.fill', android: 'mic', web: 'mic' }} tintColor={colors.blue} size={22} />
         </View>
