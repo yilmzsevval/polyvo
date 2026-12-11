@@ -34,6 +34,8 @@ export default function RootLayout() {
         <Stack.Screen name="conversation" />
         <Stack.Screen name="mistakes" />
         <Stack.Screen name="journal" />
+        <Stack.Screen name="word-hunt" />
+        <Stack.Screen name="shadowing" />
       </Stack>
     </>
   );

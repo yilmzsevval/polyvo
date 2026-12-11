@@ -3,7 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 import { Screen } from '@/components/Screen';
-import { Muted } from '@/components/ui';
+import { Muted, Toggle } from '@/components/ui';
 import { cafeScript, scenarios } from '@/data/mock';
 import { colors, fonts, radius } from '@/theme';
 
@@ -15,6 +15,8 @@ export default function Conversation() {
   const [step, setStep] = useState(0);
   const [listening, setListening] = useState(false);
   const [showTr, setShowTr] = useState(false);
+  // Calm mode: no corrections during the talk, only encouragement. Mistakes still go to the notebook quietly.
+  const [calm, setCalm] = useState(false);
 
   const done = step >= 2;
   const shown = cafeScript.slice(0, 1 + step * 2);
@@ -52,6 +54,14 @@ export default function Conversation() {
         </Pressable>
       </View>
 
+      <View style={styles.calm}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.calmTitle}>Kaygısız mod</Text>
+          <Muted style={{ fontSize: 12 }}>{calm ? 'Düzeltme yok, sadece konuş. Hatalar sessizce deftere gider.' : 'Konuşurken çekiniyorsan aç.'}</Muted>
+        </View>
+        <Toggle label="Kaygısız mod" value={calm} onChange={setCalm} />
+      </View>
+
       <View style={styles.track}>
         <View style={[styles.fill, { width: `${progress * 100}%` }]} />
       </View>
@@ -62,7 +72,11 @@ export default function Conversation() {
             <Text style={[styles.bubbleText, m.who === 'me' && { color: colors.white }]}>{m.text}</Text>
           </View>
           {showTr && m.tr ? <Muted style={styles.tr}>{m.tr}</Muted> : null}
-          {m.tip ? (
+          {m.tip && calm ? (
+            <View style={[styles.tip, { backgroundColor: colors.blueSoft }]}>
+              <Text style={[styles.tipText, { color: colors.blue }]}>Cesaret +1 · Harika gidiyorsun!</Text>
+            </View>
+          ) : m.tip ? (
             <View style={styles.tip}>
               <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} tintColor={colors.successText} size={13} />
               <Text style={styles.tipText}>{m.tip}</Text>
@@ -108,6 +122,8 @@ function Score({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
+  calm: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 10 },
+  calmTitle: { fontFamily: fonts.semibold, fontSize: 14, color: colors.text },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: fonts.bold, color: colors.blue },

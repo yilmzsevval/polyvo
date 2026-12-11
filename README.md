@@ -7,6 +7,10 @@ Konuşarak dil öğrenme uygulaması. İlk dil İngilizce; seviyeler CEFR (A1–
 - **Kendi senaryonu yaz** (`app/(tabs)/speak.tsx`, `app/conversation.tsx`): gerçek hayattaki bir durumu yaz, Mia canlandırsın.
 - **Hata defteri** (`app/mistakes.tsx`): kendi konuşmalarındaki hatalardan kişisel tekrar kartları.
 - **Sesli günlük** (`app/journal.tsx`): günde 1 dakika konuş, ilk kaydınla bugünkünü karşılaştır.
+- **Kelime avı** (`app/word-hunt.tsx`): etrafının fotoğrafını çek, nesnelerin İngilizcesini öğren.
+- **Gölge konuşma** (`app/shadowing.tsx`): Mia'yı seçtiğin aksanla (ABD, İngiltere, Avustralya) taklit et.
+- **Kaygısız mod** (`app/conversation.tsx`): konuşurken düzeltme yok, sadece cesaretlendirme.
+- **Haftalık gerçek dünya görevi** (`app/(tabs)/learn.tsx`): uygulama dışında gerçek bir İngilizce deneyim.
 - **Tandem partner** (`app/(tabs)/groups.tsx`): ana dili İngilizce olup Türkçe öğrenen biriyle karşılıklı pratik.
 
 ## Çalıştırma

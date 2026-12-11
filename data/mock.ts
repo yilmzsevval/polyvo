@@ -80,3 +80,32 @@ export const journalPrompt = 'Bugün seni en çok ne güldürdü? Bir dakika anl
 export type TandemPartner = { name: string; country: string; native: string; learning: string; level: LevelCode; match: number };
 
 export const tandemPartner: TandemPartner = { name: 'Sarah', country: 'Kanada', native: 'İngilizce', learning: 'Türkçe', level: 'A2', match: 92 };
+
+export type HuntWord = { en: string; tr: string; ipa: string; example: string };
+
+// Objects "detected" in the user's photo. Real version: expo-camera + vision model.
+export const huntResult: HuntWord[] = [
+  { en: 'mug', tr: 'kupa', ipa: '/mʌɡ/', example: 'I drink tea from my favourite mug.' },
+  { en: 'houseplant', tr: 'saksı bitkisi', ipa: '/ˈhaʊsplɑːnt/', example: 'My houseplant needs more sunlight.' },
+  { en: 'charger', tr: 'şarj aleti', ipa: '/ˈtʃɑːdʒər/', example: 'Can I borrow your phone charger?' },
+];
+
+export type Accent = 'us' | 'uk' | 'au';
+export const accents: { id: Accent; label: string }[] = [
+  { id: 'us', label: 'Amerikan' },
+  { id: 'uk', label: 'İngiliz' },
+  { id: 'au', label: 'Avustralya' },
+];
+
+export const shadowLines = [
+  'Could you tell me the way to the station?',
+  'I’m not sure, but I think it’s around the corner.',
+  'That sounds great. Let’s meet at seven.',
+];
+
+export const weeklyQuest = {
+  title: 'Gerçek bir İngilizce cümle kur',
+  body: 'Bu hafta gerçek hayatta İngilizce bir şey yap: bir turiste yol tarif et, İngilizce bir yoruma cevap yaz ya da yabancı bir müşteriyle konuş.',
+  xp: 100,
+  daysLeft: 4,
+};

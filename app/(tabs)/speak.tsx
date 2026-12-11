@@ -59,6 +59,20 @@ export default function SpeakHub() {
           onPress={() => router.push('/mistakes')}
         />
       </View>
+      <View style={styles.grid}>
+        <Tile
+          icon={{ ios: 'camera.fill', android: 'photo_camera', web: 'photo_camera' }}
+          title="Kelime avı"
+          sub="Etrafını çek, İngilizcesini öğren"
+          onPress={() => router.push('/word-hunt')}
+        />
+        <Tile
+          icon={{ ios: 'person.wave.2.fill', android: 'record_voice_over', web: 'record_voice_over' }}
+          title="Gölge konuşma"
+          sub="Mia'yı taklit et, aksanını seç"
+          onPress={() => router.push('/shadowing')}
+        />
+      </View>
 
       <Text style={styles.section}>Senaryolar</Text>
       {scenarios.map((s) => (

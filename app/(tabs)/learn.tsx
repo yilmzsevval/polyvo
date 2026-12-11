@@ -1,14 +1,16 @@
+import { useState } from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 import { Screen } from '@/components/Screen';
 import { Button, Card, Muted, Tag, Title } from '@/components/ui';
 import { GoalRing } from '@/components/GoalRing';
-import { currentUnit, levels, user } from '@/data/mock';
+import { currentUnit, levels, user, weeklyQuest } from '@/data/mock';
 import { colors, fonts, radius } from '@/theme';
 
 export default function Learn() {
   const remaining = user.dailyGoalMin - user.todayMin;
+  const [questDone, setQuestDone] = useState(false);
   return (
     <Screen>
       <View>
@@ -50,6 +52,20 @@ export default function Learn() {
         </View>
         <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} tintColor={colors.muted} size={16} />
       </Pressable>
+
+      <Card style={{ gap: 8 }}>
+        <View style={styles.questHead}>
+          <Text style={styles.questKicker}>HAFTALIK GERÇEK DÜNYA GÖREVİ</Text>
+          <Muted style={{ fontSize: 12 }}>{weeklyQuest.daysLeft} gün kaldı</Muted>
+        </View>
+        <Text style={styles.taskTitle}>{weeklyQuest.title}</Text>
+        <Muted>{weeklyQuest.body}</Muted>
+        <Button
+          label={questDone ? `Tamamlandı · +${weeklyQuest.xp} XP` : 'Yaptım, anlatayım'}
+          variant={questDone ? 'secondary' : 'primary'}
+          onPress={() => setQuestDone(true)}
+        />
+      </Card>
 
       <View style={styles.sectionHead}>
         <Text style={styles.sectionTitle}>Seviye yolun</Text>
@@ -95,6 +111,8 @@ const styles = StyleSheet.create({
   task: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: 14 },
   taskIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' },
   taskTitle: { fontFamily: fonts.bold, fontSize: 15, color: colors.text },
+  questHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  questKicker: { fontFamily: fonts.bold, fontSize: 12, letterSpacing: 1, color: colors.blue },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 4 },
   sectionTitle: { fontFamily: fonts.bold, fontSize: 16, color: colors.text },
   levelRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
