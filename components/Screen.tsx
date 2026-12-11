@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
+import { PolyvoMark } from '@/components/PolyvoMark';
 import { colors, fonts } from '@/theme';
 import { user } from '@/data/mock';
 import { BackHeader } from '@/components/BackHeader';
@@ -11,7 +12,7 @@ export function AppHeader() {
     <View style={styles.header}>
       <View style={styles.brand}>
         <View style={styles.logo}>
-          <SymbolView name={{ ios: 'bubble.left.fill', android: 'chat_bubble', web: 'chat_bubble' }} tintColor={colors.white} size={16} />
+          <PolyvoMark size={18} color={colors.white} />
         </View>
         <Text style={styles.brandText}>Polyvo</Text>
       </View>

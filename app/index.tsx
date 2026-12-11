@@ -3,8 +3,8 @@ import { useSession } from '@/lib/session';
 import { isBackendConfigured } from '@/lib/supabase';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SymbolView } from 'expo-symbols';
 import { Button, Muted } from '@/components/ui';
+import { PolyvoMark } from '@/components/PolyvoMark';
 import { colors, fonts, radius } from '@/theme';
 
 // Welcome screen. Without backend keys (.env) the buttons open the demo with sample data.
@@ -18,7 +18,7 @@ export default function Welcome() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.brand}>
           <View style={styles.logo}>
-            <SymbolView name={{ ios: 'bubble.left.fill', android: 'chat_bubble', web: 'chat_bubble' }} tintColor={colors.white} size={22} />
+            <PolyvoMark size={24} color={colors.white} />
           </View>
           <Text style={styles.brandText}>Polyvo</Text>
         </View>
