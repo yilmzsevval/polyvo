@@ -36,9 +36,11 @@ Mia sunucuda çalışır; Anthropic anahtarı uygulamanın içine **asla** girme
    npx supabase functions deploy mia
    ```
 
-Mia, `claude-opus-5-5` modelini düşük çaba (effort: low) ayarıyla kullanır, kısa ve hızlı cevap verir. Model bir isteği reddederse sunucu tarafı yedek model (fallback) devreye girer. Konuşmadaki hatalar otomatik olarak kullanıcının hata defterine yazılır.
+Mia, kullanıcının planına göre model seçer: Free ve Plus'ta `claude-haiku-5-5`, Pro'da `claude-sonnet-5-5`. İkisi de düşük çaba (effort: low) ayarıyla kısa ve hızlı cevap verir. Pro'da model bir isteği reddederse sunucu tarafı yedek model (fallback) devreye girer; Haiku'da bu özellik yok, reddedilen istekte Mia nazikçe tekrar denemeyi önerir. Konuşmadaki hatalar otomatik olarak kullanıcının hata defterine yazılır.
 
-**Maliyet tahmini:** Mia'nın bir cevabı yaklaşık 1–3 bin giriş, 200–400 çıkış token'ı tutar. Opus 5.5 fiyatıyla (1M token başına giriş 4$, çıkış 20$) bu, cevap başına yaklaşık 1 cent eder; 10 dakikalık bir konuşma 10–20 cent civarındadır. Free planda günlük 5 dakika sınırı bu yüzden önemli.
+**Maliyet tahmini:** Mia'nın bir cevabı yaklaşık 1–3 bin giriş, 200–400 çıkış token'ı tutar. 1M token başına fiyatlar: Haiku 5.5 giriş 0,10 $ / çıkış 0,50 $, Sonnet 5.5 giriş 2 $ / çıkış 10 $. Bu, Haiku'da cevap başına yaklaşık 0,03 cent, Sonnet'te yaklaşık 0,5 cent eder. Fiyatlandırma hesabı ses işleme payıyla birlikte dakika başına Haiku'da 0,005 $, Sonnet'te 0,01 $ varsayar.
+
+**Planlar (onaylandı, 11 Aralık 2026):** Free günde 5 dk Mia; Plus 5,99 $/ay veya 34,99 $/yıl (TR 129,99 TL/ay, 799,99 TL/yıl), günde 10 dk; Pro 11,99 $/ay veya 79,99 $/yıl (TR 299,99 TL/ay, 1.999,99 TL/yıl), günde 20 dk. Günlük dakika sınırı henüz kodda uygulanmıyor.
 
 ## 4. Sesli tanıma için geliştirme sürümü
 
