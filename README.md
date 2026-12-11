@@ -34,7 +34,7 @@ Telefonda **Expo Go** uygulamasıyla QR kodu okut, ya da `i` (iOS simülatör) /
 
 ## Durum
 
-Bu sürüm onaylanan prototipin koda dökülmüş hâlidir; veriler örnektir.
+Hesaplar (Supabase Auth), veritabanı şeması ve Mia (Claude, Supabase Edge Function) hazır. `.env` girilmezse uygulama demo modunda örnek verilerle çalışır. Kurulum: [docs/SETUP.md](docs/SETUP.md).
 
 Sıradaki adımlar:
 1. Supabase: hesaplar (Apple, Google, e-posta), profil, ilerleme

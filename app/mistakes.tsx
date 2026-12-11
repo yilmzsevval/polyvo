@@ -1,14 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 import { Screen } from '@/components/Screen';
 import { Button, Card, Muted, Title } from '@/components/ui';
-import { mistakes } from '@/data/mock';
+import { Mistake, mistakes as sampleMistakes } from '@/data/mock';
+import { useSession } from '@/lib/session';
+import { isBackendConfigured, supabase } from '@/lib/supabase';
 import { colors, fonts, radius } from '@/theme';
 
 // Personal mistake notebook: errors collected from the user's own conversations,
 // reviewed as cards (say the sentence correctly, then reveal).
 export default function Mistakes() {
+  const { session } = useSession();
+  const [mistakes, setMistakes] = useState<Mistake[]>(sampleMistakes);
+
+  // Live: the user's own notebook, filled by Mia from their conversations.
+  useEffect(() => {
+    if (!isBackendConfigured || !session) return;
+    supabase
+      .from('mistakes')
+      .select('id, said, better, why, source, times_seen')
+      .is('learned_at', null)
+      .order('times_seen', { ascending: false })
+      .limit(50)
+      .then(({ data }) => {
+        if (data) setMistakes(data.map((m) => ({ id: m.id, said: m.said, better: m.better, why: m.why, from: m.source, count: m.times_seen })));
+      });
+  }, [session]);
+
   const [mode, setMode] = useState<'list' | 'review'>('list');
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -18,7 +37,10 @@ export default function Mistakes() {
   const current = queue[index % Math.max(queue.length, 1)];
 
   const next = (gotIt: boolean) => {
-    if (gotIt && current) setLearned({ ...learned, [current.id]: true });
+    if (gotIt && current) {
+      setLearned({ ...learned, [current.id]: true });
+      if (isBackendConfigured && session) supabase.from('mistakes').update({ learned_at: new Date().toISOString() }).eq('id', current.id).then(() => {});
+    }
     else setIndex(index + 1);
     setRevealed(false);
   };

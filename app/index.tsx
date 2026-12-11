@@ -1,13 +1,18 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
+import { useSession } from '@/lib/session';
+import { isBackendConfigured } from '@/lib/supabase';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
 import { Button, Muted } from '@/components/ui';
 import { colors, fonts, radius } from '@/theme';
 
-// Welcome / sign-in screen. Auth (Apple, Google, e-mail) is wired up in the next step.
+// Welcome screen. Without backend keys (.env) the buttons open the demo with sample data.
 export default function Welcome() {
-  const start = () => router.replace('/learn');
+  const { session } = useSession();
+  if (session) return <Redirect href="/learn" />;
+  const signIn = () => router.push('/sign-in');
+  const start = () => (isBackendConfigured ? signIn() : router.replace('/learn'));
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -48,8 +53,8 @@ export default function Welcome() {
 
         <View style={styles.actions}>
           <Button label="Seviyemi bul · 5 dakika" onPress={start} />
-          <Button label="Apple ile devam et" variant="secondary" onPress={start} />
-          <Button label="Google ile devam et" variant="secondary" onPress={start} />
+          <Button label="Apple ile devam et" variant="secondary" onPress={signIn} />
+          <Button label="E-posta ya da Google ile giriş" variant="secondary" onPress={signIn} />
           <Muted style={styles.legal}>Devam ederek Kullanım Koşulları ve Gizlilik Politikası'nı kabul edersin.</Muted>
         </View>
       </ScrollView>

@@ -7,6 +7,7 @@ import 'react-native-reanimated';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk';
 import { colors } from '@/theme';
+import { SessionProvider } from '@/lib/session';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -26,7 +27,7 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <>
+    <SessionProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
         <Stack.Screen name="index" />
@@ -36,7 +37,8 @@ export default function RootLayout() {
         <Stack.Screen name="journal" />
         <Stack.Screen name="word-hunt" />
         <Stack.Screen name="shadowing" />
+        <Stack.Screen name="sign-in" />
       </Stack>
-    </>
+    </SessionProvider>
   );
 }

@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { Button, Card, Muted, Toggle } from '@/components/ui';
+import { router } from 'expo-router';
 import { user } from '@/data/mock';
+import { useSession } from '@/lib/session';
+import { isBackendConfigured, supabase } from '@/lib/supabase';
 import { colors, fonts, radius } from '@/theme';
 
 const TIMES = ['08:00', '12:30', '20:00', '22:00'];
@@ -10,6 +13,7 @@ const TIMES = ['08:00', '12:30', '20:00', '22:00'];
 // Profile, membership (Free / Plus / Pro) and reminder settings.
 // Reminders will be scheduled with expo-notifications in the next step.
 export default function Profile() {
+  const { session } = useSession();
   const [time, setTime] = useState('20:00');
   const [on, setOn] = useState({ daily: true, streak: true, review: true });
 
@@ -72,6 +76,19 @@ export default function Profile() {
           </View>
         ))}
       </Card>
+
+      {isBackendConfigured ? (
+        session ? (
+          <View style={{ gap: 6 }}>
+            <Muted style={{ textAlign: 'center' }}>{session.user.email}</Muted>
+            <Button label="Çıkış yap" variant="secondary" onPress={() => supabase.auth.signOut().then(() => router.replace('/'))} />
+          </View>
+        ) : (
+          <Button label="Giriş yap ya da hesap oluştur" onPress={() => router.push('/sign-in')} />
+        )
+      ) : (
+        <Muted style={{ textAlign: 'center' }}>Demo modu: veriler örnek, hesap bağlı değil.</Muted>
+      )}
     </Screen>
   );
 }
