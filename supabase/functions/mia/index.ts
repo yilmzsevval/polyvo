@@ -38,6 +38,15 @@ const LEVEL_STYLE: Record<string, string> = {
 
 const anthropic = new Anthropic(); // reads ANTHROPIC_API_KEY from the function's secrets
 
+// Which Claude model Mia uses on each plan (pricing decided 2026-12-11, see docs/SETUP.md).
+// Free and Plus run on Haiku to keep the price low; Pro gets the more natural Sonnet.
+const MODEL_BY_PLAN = {
+  free: 'claude-haiku-5-5',
+  plus: 'claude-haiku-5-5',
+  pro: 'claude-sonnet-5-5',
+} as const;
+type Plan = keyof typeof MODEL_BY_PLAN;
+
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -55,6 +64,11 @@ Deno.serve(async (req) => {
   const { data: userData } = await supabase.auth.getUser();
   const user = userData.user;
   if (!user) return json({ error: 'not signed in' }, 401);
+
+  // The plan column can only be changed server-side (see 0001_init.sql), so it is safe to trust here.
+  const { data: profile } = await supabase.from('profiles').select('plan').eq('id', user.id).single();
+  const plan: Plan = profile?.plan && profile.plan in MODEL_BY_PLAN ? (profile.plan as Plan) : 'free';
+  const model = MODEL_BY_PLAN[plan];
 
   let body: { scenario?: string; isCustom?: boolean; level?: string; calm?: boolean; history?: { role: 'user' | 'assistant'; content: string }[] };
   try {
@@ -86,10 +100,11 @@ Deno.serve(async (req) => {
 
   try {
     const response = await anthropic.beta.messages.parse({
-      model: 'claude-opus-5-5',
+      model,
       max_tokens: 2000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      // Sonnet can retry a refused request on a fallback model; Haiku has no server-side fallback,
+      // so a Haiku refusal falls through to the friendly retry line below.
+      ...(plan === 'pro' ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
       output_config: { effort: 'low', format: betaZodOutputFormat(MiaTurn) },
       system,
       messages,
