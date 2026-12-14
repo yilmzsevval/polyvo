@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyvo landing page</title>
+<meta name="claude:search" content="Landing page for Polyvo, a voice-first AI language-learning app for iOS and Android, starting with English. Visitors read about speaking practice with an AI partner, level-based groups and Free, Plus and Pro plans, then join a waitlist with their email. Blue brand page with a phone mock-up of a voice conversation, English and Turkish versions.">
+<meta name="description" content="Polyvo is a voice-first language coach. Talk with Mia, your AI partner, in situations you choose. Join the waitlist.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident, friendly app launch poster
+   IDEA a live voice call: the page is the conversation you will have with Mia
+   PICTURE phone mid-call with Mia, surrounded by the cards the call produces (mistake notebook, voice diary, calm mode)
+   COLOUR brand blue #1D64D8 field, navy #0B3A82 ink and CTA, white; tiny orange only for streak
+   TYPE Space Grotesk display + Inter text
+   LAYOUT title and form across the top of a blue field, phone stage full width beneath; phone stacks title, phone, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08142c);--soft:light-dark(#F3F7FD,#0d1d3d);--ink:light-dark(#0c1b36,#eef3fc);--mute:light-dark(#4a5a78,#a9b8d4);--blue:#1D64D8;--hero:light-dark(#1D64D8,#0f3f96);--navy:light-dark(#0B3A82,#8fb6ff);--line:light-dark(#dbe4f3,#203559);--card:light-dark(#fff,#10213f);--orange:#F7931E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch;margin-top:14px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;height:34px;text-decoration:none}
+.logo svg{height:34px;width:auto}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;opacity:.9}.links a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.5);border-radius:99px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:14px;font-weight:600;min-height:20px}
+.lang button[aria-pressed=true]{background:#fff;color:#0B3A82}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.navcta{background:#fff;color:#0B3A82;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none}
+/* hero */
+.hero{background:var(--hero);color:#fff}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:15ch}
+.hero .lead{color:#dbe8ff;max-width:56ch;font-size:clamp(17px,1.6vw,20px)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+form.wl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.wl input[type=email]{flex:1 1 220px;font:16px Inter,sans-serif;padding:14px 18px;border-radius:14px;border:2px solid transparent;background:#fff;color:#0c1b36;min-height:52px}
+.wl input:focus-visible{outline:3px solid #9cc2ff;outline-offset:2px}
+.btn{font:700 16px Inter,sans-serif;padding:14px 22px;border-radius:14px;border:0;background:#0B3A82;color:#fff;cursor:pointer;min-height:52px;white-space:nowrap}
+.btn:hover{background:#082c63}.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn[disabled]{opacity:.7;cursor:wait}
+.wl .more{flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap}
+.wl select{font:15px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;min-height:44px;flex:1 1 160px}
+.wl select option{color:#0c1b36}
+.hp{position:absolute;left:-9999px}
+.note{font-size:14px;color:#cfe0ff;margin-top:10px}
+.msg{margin-top:12px;font-weight:600;padding:12px 16px;border-radius:12px;background:#fff;color:#0B3A82;display:none}
+.msg.on{display:block}.msg.err{color:#b3261e}
+.facts{display:flex;flex-direction:column;gap:12px;justify-self:end;font-weight:500}
+.facts div{display:flex;gap:10px;align-items:center}
+.facts svg{flex:none;width:22px;height:22px}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:28px;align-items:center;margin-top:48px;position:relative}
+.side{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1}
+.side.l{align-items:flex-end}.side.r{align-items:flex-start}
+.chip{background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px;max-width:300px;width:100%;box-shadow:0 10px 30px rgba(6,24,64,.18)}
+.chip b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:6px}
+.chip .k{font-size:13px;color:var(--mute)}
+.chip .fix{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;margin-top:4px}
+.chip s{color:#b3261e;text-decoration-thickness:2px}
+.chip .ok{color:#137a3f;font-weight:600}
+.bars{display:flex;align-items:end;gap:3px;height:30px;margin:8px 0}
+.bars i{flex:1;background:var(--blue);border-radius:2px;opacity:.35}
+.bars.now i{opacity:1}
+.streak{color:var(--orange);font-weight:700}
+.phone{position:relative;z-index:1;width:300px;height:600px;border-radius:44px;background:#0a1124;padding:12px;box-shadow:0 30px 60px rgba(4,16,48,.35)}
+.scr{height:100%;border-radius:34px;background:#F3F7FD;color:#0c1b36;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-weight:600;font-size:13px}
+.call{background:#1D64D8;color:#fff;margin:8px 12px;border-radius:22px;padding:16px;text-align:center}
+.call .av{width:54px;height:54px;border-radius:50%;background:#fff;margin:0 auto 8px;display:grid;place-items:center}
+.call .av svg{width:34px}
+.call small{display:block;color:#cfe0ff;font-size:13px}
+.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:30px;margin-top:10px}
+.wave i{width:4px;border-radius:2px;background:#fff;height:30%;animation:w 1.2s ease-in-out infinite}
+@keyframes w{50%{height:100%}}
+@media (prefers-reduced-motion:reduce){.wave i{animation:none;height:60%}html{scroll-behavior:auto}}
+.tx{flex:1;padding:6px 14px;display:flex;flex-direction:column;gap:8px}
+.bub{padding:9px 12px;border-radius:16px;max-width:85%;line-height:1.35}
+.bub.m{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.u{background:#0B3A82;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.tip{background:#e4eeff;border-radius:12px;padding:8px 10px;font-size:13px;color:#0B3A82}
+.mic{margin:10px auto 18px;width:62px;height:62px;border-radius:50%;background:#0B3A82;display:grid;place-items:center}
+.sample{text-align:center;font-size:13px;color:#cfe0ff;padding:18px 0 0}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.f{background:var(--soft);border-radius:22px;padding:24px}
+.f svg{width:44px;height:44px;margin-bottom:14px}
+.f p{color:var(--mute);margin-top:8px}
+.f.big{background:var(--hero);color:#fff}.f.big p{color:#dbe8ff}
+/* levels */
+.lv{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:center}
+.climb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:340px}
+.step{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.step .col{background:var(--blue);border-radius:14px 14px 4px 4px;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.step:nth-child(-n+2) .col{background:color-mix(in srgb,var(--blue) 55%,var(--soft))}
+.step:nth-child(n+5) .col{background:#0B3A82}
+.step b{font-family:"Space Grotesk",sans-serif;font-size:24px}
+.step span{font-size:13px;line-height:1.3}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px}
+.ticks svg{flex:none;width:24px;height:24px;margin-top:1px}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}
+.cmp>div{border-radius:22px;padding:24px;border:1.5px solid var(--line)}
+.cmp>div:last-child{background:var(--hero);color:#fff;border-color:transparent}
+.cmp ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.plan{border:1.5px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.plan.hi{border:2.5px solid var(--blue)}
+.plan .pr{font-family:"Space Grotesk",sans-serif;font-size:30px;margin:10px 0 4px}
+.plan .pr small{font-size:15px;color:var(--mute);font-family:Inter,sans-serif}
+.plan ul{padding-left:20px;margin:14px 0 0;display:grid;gap:8px}
+.tag{align-self:flex-start;background:var(--blue);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin-bottom:10px}
+.fine{font-size:14px;color:var(--mute);margin-top:18px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+details{border-bottom:1.5px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:65ch}
+/* end */
+.end{background:var(--hero);color:#fff}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.end h2{font-size:clamp(32px,4.4vw,54px)}
+footer{background:#0B3A82;color:#cfe0ff;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center}
+footer svg{height:26px;width:auto}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr) 300px}.side.r{grid-column:1 / -1;flex-direction:row;justify-content:center;align-items:stretch}.grid,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.top,.two,.faq,.end .wrap{grid-template-columns:minmax(0,1fr)}.facts{justify-self:start}.links{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.side,.side.l,.side.r{flex-direction:column;align-items:center;width:100%}.side.l{order:2}.side.r{order:3}.phone{order:1;width:280px;height:auto}.scr{min-height:540px}.grid,.plans,.cmp{grid-template-columns:minmax(0,1fr)}.climb{grid-template-columns:minmax(0,1fr);height:auto;gap:8px}.step .col{height:auto!important;flex-direction:row;align-items:center;gap:14px;border-radius:12px;justify-content:flex-start}.step b{min-width:2.2em}.navcta{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sym" viewBox="10 6 80 90"><path fill-rule="evenodd" d="M16 40 A28 28 0 0 1 44 12 H56 A28 28 0 0 1 56 68 H38 V79 A11 11 0 0 1 16 79 Z M45.5 33 a3.5 3.5 0 0 1 3.5 3.5 v7 a3.5 3.5 0 0 1 -7 0 v-7 a3.5 3.5 0 0 1 3.5 -3.5 Z M56.5 26 a3.5 3.5 0 0 1 3.5 3.5 v21 a3.5 3.5 0 0 1 -7 0 v-21 a3.5 3.5 0 0 1 3.5 -3.5 Z M67.5 31 a3.5 3.5 0 0 1 3.5 3.5 v11 a3.5 3.5 0 0 1 -7 0 v-11 a3.5 3.5 0 0 1 3.5 -3.5 Z"/></symbol>
+<symbol id="ic-chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".15"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav aria-label="Main">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="Polyvo"><svg viewBox="10 6 304 90" role="img" aria-label="Polyvo"><path fill="#fff" fill-rule="evenodd" d="M16 40 A28 28 0 0 1 44 12 H56 A28 28 0 0 1 56 68 H38 V79 A11 11 0 0 1 16 79 Z M45.5 33 a3.5 3.5 0 0 1 3.5 3.5 v7 a3.5 3.5 0 0 1 -7 0 v-7 a3.5 3.5 0 0 1 3.5 -3.5 Z M56.5 26 a3.5 3.5 0 0 1 3.5 3.5 v21 a3.5 3.5 0 0 1 -7 0 v-21 a3.5 3.5 0 0 1 3.5 -3.5 Z M67.5 31 a3.5 3.5 0 0 1 3.5 3.5 v11 a3.5 3.5 0 0 1 -7 0 v-11 a3.5 3.5 0 0 1 3.5 -3.5 Z"/><g transform="translate(118,70) scale(0.575)" fill="#fff"><path d="M7.0 20.0V-49.6H19.400000000000002V-43.6H21.200000000000003Q22.900000000000002 -46.5 26.5 -48.75Q30.1 -51.0 36.800000000000004 -51.0Q42.800000000000004 -51.0 47.900000000000006 -48.05Q53.0 -45.1 56.1 -39.400000000000006Q59.2 -33.7 59.2 -25.6V-24.0Q59.2 -15.9 56.1 -10.2Q53.0 -4.5 47.900000000000006 -1.5499999999999998Q42.800000000000004 1.4000000000000001 36.800000000000004 1.4000000000000001Q32.300000000000004 1.4000000000000001 29.250000000000004 0.35000000000000003Q26.200000000000003 -0.7000000000000001 24.35 -2.35Q22.5 -4.0 21.400000000000002 -5.7H19.6V20.0ZM33.0 -9.600000000000001Q38.900000000000006 -9.600000000000001 42.75 -13.350000000000001Q46.6 -17.1 46.6 -24.3V-25.3Q46.6 -32.5 42.7 -36.25Q38.800000000000004 -40.0 33.0 -40.0Q27.200000000000003 -40.0 23.300000000000004 -36.25Q19.400000000000002 -32.5 19.400000000000002 -25.3V-24.3Q19.400000000000002 -17.1 23.300000000000004 -13.350000000000001Q27.200000000000003 -9.600000000000001 33.0 -9.600000000000001Z M92.4 1.4000000000000001Q85.0 1.4000000000000001 79.1 -1.6Q73.2 -4.6000000000000005 69.80000000000001 -10.3Q66.4 -16.0 66.4 -24.0V-25.6Q66.4 -33.6 69.80000000000001 -39.3Q73.2 -45.0 79.1 -48.0Q85.0 -51.0 92.4 -51.0Q99.80000000000001 -51.0 105.70000000000002 -48.0Q111.60000000000001 -45.0 115.0 -39.3Q118.4 -33.6 118.4 -25.6V-24.0Q118.4 -16.0 115.0 -10.3Q111.60000000000001 -4.6000000000000005 105.70000000000002 -1.6Q99.80000000000001 1.4000000000000001 92.4 1.4000000000000001ZM92.4 -9.8Q98.2 -9.8 102.0 -13.55Q105.80000000000001 -17.3 105.80000000000001 -24.3V-25.3Q105.80000000000001 -32.300000000000004 102.05000000000001 -36.050000000000004Q98.30000000000001 -39.800000000000004 92.4 -39.800000000000004Q86.60000000000001 -39.800000000000004 82.80000000000001 -36.050000000000004Q79.0 -32.300000000000004 79.0 -25.3V-24.3Q79.0 -17.3 82.80000000000001 -13.55Q86.60000000000001 -9.8 92.4 -9.8Z M128.0 0.0V-70.0H140.6V0.0Z M158.0 20.0V9.0H185.0Q187.8 9.0 187.8 6.0V-6.5H186.0Q185.2 -4.800000000000001 183.5 -3.1000000000000005Q181.8 -1.4000000000000001 178.9 -0.30000000000000004Q176.0 0.8 171.5 0.8Q165.7 0.8 161.35 -1.85Q157.0 -4.5 154.6 -9.2Q152.2 -13.9 152.2 -20.0V-49.6H164.8V-21.0Q164.8 -15.4 167.55 -12.600000000000001Q170.3 -9.8 175.4 -9.8Q181.2 -9.8 184.39999999999998 -13.65Q187.6 -17.5 187.6 -24.400000000000002V-49.6H200.2V8.8Q200.2 13.9 197.2 16.95Q194.2 20.0 189.2 20.0Z M222.6 0.0 206.79999999999998 -49.6H220.2L231.7 -9.200000000000001H233.5L245.0 -49.6H258.4L242.6 0.0Z M288.6 1.4000000000000001Q281.2 1.4000000000000001 275.29999999999995 -1.6Q269.4 -4.6000000000000005 266.0 -10.3Q262.6 -16.0 262.6 -24.0V-25.6Q262.6 -33.6 266.0 -39.3Q269.4 -45.0 275.29999999999995 -48.0Q281.2 -51.0 288.6 -51.0Q296.0 -51.0 301.9 -48.0Q307.8 -45.0 311.20000000000005 -39.3Q314.6 -33.6 314.6 -25.6V-24.0Q314.6 -16.0 311.20000000000005 -10.3Q307.8 -4.6000000000000005 301.9 -1.6Q296.0 1.4000000000000001 288.6 1.4000000000000001ZM288.6 -9.8Q294.4 -9.8 298.2 -13.55Q302.0 -17.3 302.0 -24.3V-25.3Q302.0 -32.300000000000004 298.25 -36.050000000000004Q294.5 -39.800000000000004 288.6 -39.800000000000004Q282.8 -39.800000000000004 279.0 -36.050000000000004Q275.2 -32.300000000000004 275.2 -25.3V-24.3Q275.2 -17.3 279.0 -13.55Q282.8 -9.8 288.6 -9.8Z"/></g></svg></a>
+<div class="links"><a href="#features" data-i="n1">Features</a><a href="#levels" data-i="n2">Levels</a><a href="#plans" data-i="n3">Plans</a><a href="#faq" data-i="n4">FAQ</a></div>
+<div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-tr" aria-pressed="false">TR</button></div>
+<a class="navcta" href="#join" data-i="n5">Join the waitlist</a>
+</div>
+</nav>
+
+<header class="band hero" id="top">
+<div class="wrap">
+<div class="top">
+<div>
+<h1 data-i="h1">Speak English out loud, from day one.</h1>
+<p class="lead" data-i="h2">Polyvo is a voice-first language coach. Talk with Mia, your AI partner, in situations you choose, and watch your own mistakes turn into your next lesson.</p>
+<form class="wl" id="wl1" novalidate>
+<label class="hp">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<input type="email" name="email" id="email1" required autocomplete="email" placeholder="you@example.com" data-ph="ph" aria-label="Email address">
+<button class="btn" type="submit" data-i="cta">Join the waitlist</button>
+<div class="more">
+<select name="level" id="level1" aria-label="Your English level"></select>
+<select name="lang" id="native1" aria-label="Your native language"></select>
+</div>
+</form>
+<p class="note" data-i="note">Free to join. We will only email you about Polyvo's launch, and you can leave the list anytime.</p>
+<p class="msg" id="msg1" role="status"></p>
+</div>
+<div class="facts">
+<div><svg><use href="#ic-chk" color="#fff"/></svg><span data-i="f1">iOS and Android, launching together</span></div>
+<div><svg><use href="#ic-chk" color="#fff"/></svg><span data-i="f2">English first, more languages next</span></div>
+<div><svg><use href="#ic-chk" color="#fff"/></svg><span data-i="f3">From A1 beginner to C2</span></div>
+</div>
+</div>
+
+<div class="stage" aria-label="Sample app screens">
+<div class="side l">
+<div class="chip"><b data-i="c1t">Mistake notebook</b><span class="k" data-i="c1k">From your last call</span>
+<div class="fix"><s>I am agree</s><span aria-hidden="true">→</span><span class="ok">I agree</span></div>
+<div class="fix"><s>I want a coffee</s><span aria-hidden="true">→</span><span class="ok">Could I get a coffee?</span></div></div>
+<div class="chip"><b data-i="c3t">Calm mode</b><span class="k" data-i="c3k">No corrections, no scores. Just talk until you feel ready.</span></div>
+</div>
+<div class="phone" role="img" aria-label="Polyvo voice call with Mia">
+<div class="scr">
+<div class="sb"><span>9:41</span><span class="streak">12 ●</span></div>
+<div class="call">
+<div class="av"><svg style="color:#1D64D8;fill:#1D64D8"><use href="#sym"/></svg></div>
+<b>Mia</b><small data-i="p1">Ordering coffee in London · B1</small>
+<div class="wave" id="wave"></div>
+</div>
+<div class="tx">
+<div class="bub m">Hi! What can I get you today?</div>
+<div class="bub u">I want a flat white, and can I pay by card?</div>
+<div class="tip" data-i="p2">Sounds more natural: “Could I get a flat white?”</div>
+<div class="bub m">Of course. Card is fine. Anything to eat?</div>
+</div>
+<div class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+</div>
+</div>
+<div class="side r">
+<div class="chip"><b data-i="c2t">Voice diary</b><span class="k" data-i="c2k">One minute a day. Day 1 next to today.</span>
+<div class="k" data-i="c2a">Day 1</div><div class="bars" id="d1"></div>
+<div class="k" data-i="c2b">Day 30</div><div class="bars now" id="d30"></div></div>
+<div class="chip"><b data-i="c4t">This week's mission</b><span class="k" data-i="c4k">Ask someone for directions in English, then tell Mia how it went.</span></div>
+</div>
+</div>
+<p class="sample" data-i="sample">Sample screens from the app in development.</p>
+</div>
+</header>
+
+<section class="band" id="features">
+<div class="wrap">
+<h2 data-i="fh">Built for speaking, not tapping.</h2>
+<p class="lead" data-i="fl">Every part of Polyvo gets you using your voice, with practice shaped around your life and your mistakes.</p>
+<div class="grid" id="feat"></div>
+</div>
+</section>
+
+<section class="band lv" id="levels">
+<div class="wrap two">
+<div>
+<h2 data-i="lh">Grows with you, from A1 to C2.</h2>
+<p class="lead" data-i="ll">Polyvo follows the CEFR levels used by schools and exams worldwide. Mia speaks at your level and steps up as you do.</p>
+<ul class="ticks" id="ticks"></ul>
+</div>
+<div class="climb" id="climb" aria-label="CEFR levels A1 to C2"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2 data-i="ch">Most apps teach you to tap. Polyvo makes you talk.</h2>
+<div class="cmp">
+<div><h3 data-i="ca">Typical language app</h3><ul id="cmpA"></ul></div>
+<div><h3>Polyvo</h3><ul id="cmpB"></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band lv" id="plans">
+<div class="wrap">
+<h2 data-i="ph">Start free. Upgrade when you want more time with Mia.</h2>
+<div class="plans" id="planList"></div>
+<p class="fine" data-i="pf">Prices and plan details are being finalized and will be announced at launch. People on the waitlist hear first.</p>
+</div>
+</section>
+
+<section class="band" id="faq">
+<div class="wrap faq">
+<h2 data-i="qh">Questions</h2>
+<div id="faqList"></div>
+</div>
+</section>
+
+<section class="band end" id="join">
+<div class="wrap">
+<div><h2 data-i="eh">Your first conversation is waiting.</h2><p class="lead" style="color:#dbe8ff" data-i="el">Join the waitlist and we will invite you as soon as Polyvo opens.</p></div>
+<div>
+<form class="wl" id="wl2" novalidate>
+<label class="hp">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<input type="email" name="email" id="email2" required autocomplete="email" placeholder="you@example.com" data-ph="ph" aria-label="Email address">
+<button class="btn" type="submit" data-i="cta">Join the waitlist</button>
+</form>
+<p class="msg" id="msg2" role="status"></p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<svg viewBox="10 6 304 90" aria-label="Polyvo"><path fill="#fff" fill-rule="evenodd" d="M16 40 A28 28 0 0 1 44 12 H56 A28 28 0 0 1 56 68 H38 V79 A11 11 0 0 1 16 79 Z M45.5 33 a3.5 3.5 0 0 1 3.5 3.5 v7 a3.5 3.5 0 0 1 -7 0 v-7 a3.5 3.5 0 0 1 3.5 -3.5 Z M56.5 26 a3.5 3.5 0 0 1 3.5 3.5 v21 a3.5 3.5 0 0 1 -7 0 v-21 a3.5 3.5 0 0 1 3.5 -3.5 Z M67.5 31 a3.5 3.5 0 0 1 3.5 3.5 v11 a3.5 3.5 0 0 1 -7 0 v-11 a3.5 3.5 0 0 1 3.5 -3.5 Z"/><g transform="translate(118,70) scale(0.575)" fill="#fff"><path d="M7.0 20.0V-49.6H19.400000000000002V-43.6H21.200000000000003Q22.900000000000002 -46.5 26.5 -48.75Q30.1 -51.0 36.800000000000004 -51.0Q42.800000000000004 -51.0 47.900000000000006 -48.05Q53.0 -45.1 56.1 -39.400000000000006Q59.2 -33.7 59.2 -25.6V-24.0Q59.2 -15.9 56.1 -10.2Q53.0 -4.5 47.900000000000006 -1.5499999999999998Q42.800000000000004 1.4000000000000001 36.800000000000004 1.4000000000000001Q32.300000000000004 1.4000000000000001 29.250000000000004 0.35000000000000003Q26.200000000000003 -0.7000000000000001 24.35 -2.35Q22.5 -4.0 21.400000000000002 -5.7H19.6V20.0ZM33.0 -9.600000000000001Q38.900000000000006 -9.600000000000001 42.75 -13.350000000000001Q46.6 -17.1 46.6 -24.3V-25.3Q46.6 -32.5 42.7 -36.25Q38.800000000000004 -40.0 33.0 -40.0Q27.200000000000003 -40.0 23.300000000000004 -36.25Q19.400000000000002 -32.5 19.400000000000002 -25.3V-24.3Q19.400000000000002 -17.1 23.300000000000004 -13.350000000000001Q27.200000000000003 -9.600000000000001 33.0 -9.600000000000001Z M92.4 1.4000000000000001Q85.0 1.4000000000000001 79.1 -1.6Q73.2 -4.6000000000000005 69.80000000000001 -10.3Q66.4 -16.0 66.4 -24.0V-25.6Q66.4 -33.6 69.80000000000001 -39.3Q73.2 -45.0 79.1 -48.0Q85.0 -51.0 92.4 -51.0Q99.80000000000001 -51.0 105.70000000000002 -48.0Q111.60000000000001 -45.0 115.0 -39.3Q118.4 -33.6 118.4 -25.6V-24.0Q118.4 -16.0 115.0 -10.3Q111.60000000000001 -4.6000000000000005 105.70000000000002 -1.6Q99.80000000000001 1.4000000000000001 92.4 1.4000000000000001ZM92.4 -9.8Q98.2 -9.8 102.0 -13.55Q105.80000000000001 -17.3 105.80000000000001 -24.3V-25.3Q105.80000000000001 -32.300000000000004 102.05000000000001 -36.050000000000004Q98.30000000000001 -39.800000000000004 92.4 -39.800000000000004Q86.60000000000001 -39.800000000000004 82.80000000000001 -36.050000000000004Q79.0 -32.300000000000004 79.0 -25.3V-24.3Q79.0 -17.3 82.80000000000001 -13.55Q86.60000000000001 -9.8 92.4 -9.8Z M128.0 0.0V-70.0H140.6V0.0Z M158.0 20.0V9.0H185.0Q187.8 9.0 187.8 6.0V-6.5H186.0Q185.2 -4.800000000000001 183.5 -3.1000000000000005Q181.8 -1.4000000000000001 178.9 -0.30000000000000004Q176.0 0.8 171.5 0.8Q165.7 0.8 161.35 -1.85Q157.0 -4.5 154.6 -9.2Q152.2 -13.9 152.2 -20.0V-49.6H164.8V-21.0Q164.8 -15.4 167.55 -12.600000000000001Q170.3 -9.8 175.4 -9.8Q181.2 -9.8 184.39999999999998 -13.65Q187.6 -17.5 187.6 -24.400000000000002V-49.6H200.2V8.8Q200.2 13.9 197.2 16.95Q194.2 20.0 189.2 20.0Z M222.6 0.0 206.79999999999998 -49.6H220.2L231.7 -9.200000000000001H233.5L245.0 -49.6H258.4L242.6 0.0Z M288.6 1.4000000000000001Q281.2 1.4000000000000001 275.29999999999995 -1.6Q269.4 -4.6000000000000005 266.0 -10.3Q262.6 -16.0 262.6 -24.0V-25.6Q262.6 -33.6 266.0 -39.3Q269.4 -45.0 275.29999999999995 -48.0Q281.2 -51.0 288.6 -51.0Q296.0 -51.0 301.9 -48.0Q307.8 -45.0 311.20000000000005 -39.3Q314.6 -33.6 314.6 -25.6V-24.0Q314.6 -16.0 311.20000000000005 -10.3Q307.8 -4.6000000000000005 301.9 -1.6Q296.0 1.4000000000000001 288.6 1.4000000000000001ZM288.6 -9.8Q294.4 -9.8 298.2 -13.55Q302.0 -17.3 302.0 -24.3V-25.3Q302.0 -32.300000000000004 298.25 -36.050000000000004Q294.5 -39.800000000000004 288.6 -39.800000000000004Q282.8 -39.800000000000004 279.0 -36.050000000000004Q275.2 -32.300000000000004 275.2 -25.3V-24.3Q275.2 -17.3 279.0 -13.55Q282.8 -9.8 288.6 -9.8Z"/></g></svg>
+<span>© 2026 Polyvo</span>
+<span data-i="ft">We use your email only for launch news. No ads, no selling data.</span>
+</div>
+</footer>
+
+<script>
+{
+/* Waitlist backend. endpoint: PHP script on the same host (waitlist.php, for cPanel hosting).
+   Or leave endpoint empty and fill supabaseUrl + supabaseAnonKey (table public.waitlist).
+   All empty = preview mode, nothing is saved. */
+const CONFIG={endpoint:"waitlist.php",supabaseUrl:"",supabaseAnonKey:""};
+
+const ICON={
+miaW:'<circle cx="22" cy="22" r="22" fill="#fff"/><rect x="14" y="18" width="3" height="8" rx="1.5" fill="#1D64D8"/><rect x="20.5" y="13" width="3" height="18" rx="1.5" fill="#1D64D8"/><rect x="27" y="16" width="3" height="12" rx="1.5" fill="#1D64D8"/>',
+mia:'<circle cx="22" cy="22" r="22" fill="#1D64D8"/><rect x="14" y="18" width="3" height="8" rx="1.5" fill="#fff"/><rect x="20.5" y="13" width="3" height="18" rx="1.5" fill="#fff"/><rect x="27" y="16" width="3" height="12" rx="1.5" fill="#fff"/>',
+pen:'<rect x="4" y="6" width="36" height="32" rx="8" fill="#e4eeff"/><path d="M13 30l2-6 12-12 4 4-12 12z" fill="#1D64D8"/><path d="M13 30l6-2" stroke="#0B3A82" stroke-width="2"/>',
+book:'<rect x="8" y="5" width="28" height="34" rx="5" fill="#1D64D8"/><rect x="13" y="12" width="14" height="3" rx="1.5" fill="#fff"/><rect x="13" y="19" width="18" height="3" rx="1.5" fill="#fff" opacity=".7"/><path d="M28 27l3 3 6-7" stroke="#0B3A82" stroke-width="3" fill="none"/>',
+diary:'<circle cx="22" cy="22" r="18" fill="#e4eeff"/><path d="M22 10v12l8 5" stroke="#1D64D8" stroke-width="3.5" stroke-linecap="round" fill="none"/>',
+pair:'<circle cx="15" cy="17" r="8" fill="#1D64D8"/><circle cx="29" cy="17" r="8" fill="#0B3A82"/><path d="M3 38c2-8 22-8 24 0M17 38c2-8 22-8 24 0" fill="#e4eeff"/>',
+cam:'<rect x="4" y="12" width="36" height="24" rx="6" fill="#1D64D8"/><rect x="15" y="7" width="14" height="7" rx="3" fill="#1D64D8"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="22" cy="24" r="3.5" fill="#0B3A82"/>',
+echo:'<path d="M6 22h4M14 14v16M22 8v28M30 14v16M38 20v4" stroke="#1D64D8" stroke-width="4" stroke-linecap="round"/>',
+calm:'<circle cx="22" cy="22" r="18" fill="#e4eeff"/><path d="M8 26c5-5 9 5 14 0s9 5 14 0" stroke="#1D64D8" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+flag:'<path d="M10 40V6" stroke="#0B3A82" stroke-width="3.5" stroke-linecap="round"/><path d="M12 7h22l-5 8 5 8H12z" fill="#1D64D8"/>'};
+
+const T={
+en:{
+feat:[["mia","Talk with Mia","Real voice conversations with an AI partner who adapts to your level, your accent and your goals."],["pen","Write your own scenario","Job interview tomorrow? Visiting a doctor? Describe the situation and Mia plays the other side."],["book","Mistake notebook","Every mistake you make in a call becomes a card you practise, so lessons come from your own English."],["diary","Voice diary","Talk for one minute a day. Play day one next to today and hear how far you have come."],["pair","Tandem partner","Get matched with someone who speaks the language you are learning and wants to learn yours."],["cam","Word hunt","Take a photo of what is around you and learn the words for it in context."],["echo","Shadowing","Repeat after native speakers and choose the accent you want: American, British or Australian."],["calm","Calm mode","Nervous about speaking? Turn off corrections and scores and just talk."],["flag","Weekly missions","Small real-world tasks, like ordering in English, that take your practice off the screen."]],
+lv:[["A1","Introduce yourself"],["A2","Order, shop, ask the way"],["B1","Handle travel and small talk"],["B2","Discuss opinions at work"],["C1","Debate and present with ease"],["C2","Speak like it is home"]],
+ticks:["Learning groups by level: join small groups of learners at your CEFR level for voice rooms and missions.","A short placement chat with Mia sets your starting level.","Gentle reminders at the time you choose, so practice fits your day."],
+ca:["Tap the right word in a list","Same lessons for everyone","Mistakes disappear after the lesson","Practice stays inside the app"],
+cb:["Speak out loud in every session","Scenarios you write yourself","Your mistakes become your next lesson","Weekly missions in the real world"],
+plans:[["Free","$0","",["Daily voice practice with Mia","Mistake notebook","Join your level group","Weekly mission"],0],["Plus","Price at launch","",["Unlimited conversations with Mia","Write your own scenarios","Voice diary with day 1 comparison","Shadowing in all accents"],1],["Pro","Price at launch","",["Everything in Plus","Priority tandem partner matching","Detailed pronunciation reports","Early access to new languages"],0]],
+pop:"Most popular",
+faq:[["When does Polyvo launch?","We are building the app now. People on the waitlist get the first invitations, in the order they signed up."],["Which languages can I learn?","English first, for learners from any country. More languages will follow, and the waitlist helps us decide which ones come next."],["Is it free?","Yes, there will be a free plan with daily practice. Plus and Pro add more time with Mia and extra features."],["I am a total beginner. Is it for me?","Yes. Mia speaks slowly and simply at A1, and calm mode lets you practise without corrections."],["What do you do with my email?","We use it only to tell you about Polyvo's launch. You can unsubscribe at any time and we never sell your data."]],
+lvOpts:["My English level (optional)","Beginner (A1)","Elementary (A2)","Intermediate (B1)","Upper intermediate (B2)","Advanced (C1)","Proficient (C2)","Not sure"],
+natOpts:["My native language (optional)","Turkish","Spanish","Portuguese","Arabic","Chinese","Japanese","Korean","Hindi","Russian","German","French","Italian","Indonesian","Vietnamese","Other"],
+ok:"You are on the list. We will email you when Polyvo opens.",dup:"You are already on the list. See you at launch!",bad:"Please enter a valid email address.",fail:"Something went wrong. Please try again in a minute.",demo:"Preview: this sign-up is not saved yet. It will be once the waitlist is connected.",
+s:{}
+},
+tr:{
+s:{n1:"Özellikler",n2:"Seviyeler",n3:"Planlar",n4:"SSS",n5:"Bekleme listesine katıl",h1:"İngilizceyi ilk günden sesli konuş.",h2:"Polyvo sesle öğreten bir dil koçu. Yapay zekâ partnerin Mia ile seçtiğin durumlarda konuş, kendi hataların bir sonraki dersin olsun.",cta:"Listeye katıl",note:"Katılmak ücretsiz. Sana yalnızca Polyvo'nun açılışıyla ilgili e-posta göndeririz, istediğin an listeden çıkabilirsin.",f1:"iOS ve Android'de birlikte",f2:"Önce İngilizce, sonra diğer diller",f3:"A1 başlangıçtan C2'ye",c1t:"Hata defteri",c1k:"Son konuşmandan",c3t:"Sakin mod",c3k:"Düzeltme yok, puan yok. Hazır hissedene kadar sadece konuş.",p1:"Londra'da kahve siparişi · B1",p2:"Daha doğal: “Could I get a flat white?”",c2t:"Sesli günlük",c2k:"Günde bir dakika. 1. gün ile bugün yan yana.",c2a:"1. gün",c2b:"30. gün",c4t:"Bu haftanın görevi",c4k:"Birine İngilizce yol sor, sonra nasıl geçtiğini Mia'ya anlat.",sample:"Geliştirilmekte olan uygulamadan örnek ekranlar.",fh:"Dokunmak için değil, konuşmak için.",fl:"Polyvo'nun her parçası sesini kullandırır; pratik senin hayatına ve senin hatalarına göre şekillenir.",lh:"A1'den C2'ye seninle büyür.",ll:"Polyvo, dünya genelinde okul ve sınavlarda kullanılan CEFR seviyelerini izler. Mia senin seviyende konuşur, sen ilerledikçe o da ilerler.",ch:"Çoğu uygulama dokunmayı öğretir. Polyvo konuşturur.",ca:"Tipik dil uygulaması",ph:"Ücretsiz başla. Mia ile daha çok zaman istediğinde yükselt.",pf:"Fiyatlar ve plan detayları netleşiyor, açılışta duyurulacak. Bekleme listesindekiler ilk duyar.",qh:"Sorular",eh:"İlk konuşman seni bekliyor.",el:"Bekleme listesine katıl, Polyvo açılır açılmaz seni davet edelim.",ft:"E-postanı sadece açılış haberleri için kullanırız. Reklam yok, veri satışı yok.",ph_:"ornek@eposta.com"},
+feat:[["mia","Mia ile konuş","Seviyene, aksanına ve hedeflerine uyum sağlayan bir yapay zekâ partnerle gerçek sesli sohbetler."],["pen","Kendi senaryonu yaz","Yarın iş görüşmen mi var? Doktora mı gideceksin? Durumu anlat, karşı tarafı Mia oynasın."],["book","Hata defteri","Konuşmada yaptığın her hata çalışacağın bir karta dönüşür; dersler kendi İngilizcenden gelir."],["diary","Sesli günlük","Günde bir dakika konuş. 1. günü bugünle yan yana dinle, ne kadar ilerlediğini duy."],["pair","Tandem partner","Öğrendiğin dili konuşan ve senin dilini öğrenmek isteyen biriyle eşleş."],["cam","Kelime avı","Etrafındakinin fotoğrafını çek, kelimelerini bağlamıyla öğren."],["echo","Gölgeleme","Ana dili İngilizce olanların ardından tekrar et, aksanını seç: Amerikan, İngiliz ya da Avustralya."],["calm","Sakin mod","Konuşmaktan çekiniyor musun? Düzeltmeleri ve puanları kapat, sadece konuş."],["flag","Haftalık görevler","İngilizce sipariş vermek gibi küçük gerçek hayat görevleri; pratik ekrandan dışarı taşar."]],
+lv:[["A1","Kendini tanıt"],["A2","Sipariş ver, alışveriş yap, yol sor"],["B1","Seyahatte ve sohbette idare et"],["B2","İşte fikirlerini tartış"],["C1","Rahatça tartış ve sunum yap"],["C2","Ana dilin gibi konuş"]],
+ticks:["Seviyeye göre gruplar: CEFR seviyendeki küçük öğrenci gruplarına katıl, sesli odalarda ve görevlerde buluş.","Mia ile kısa bir seviye sohbeti başlangıç seviyeni belirler.","Seçtiğin saatte nazik hatırlatmalar; pratik gününe uyar."],
+ca:["Listeden doğru kelimeye dokun","Herkese aynı dersler","Hatalar ders bitince kaybolur","Pratik uygulamanın içinde kalır"],
+cb:["Her oturumda sesli konuş","Kendi yazdığın senaryolar","Hataların bir sonraki dersin olur","Gerçek hayatta haftalık görevler"],
+plans:[["Free","0 $","",["Mia ile günlük sesli pratik","Hata defteri","Seviye grubuna katılım","Haftalık görev"],0],["Plus","Fiyat açılışta","",["Mia ile sınırsız konuşma","Kendi senaryolarını yaz","1. gün karşılaştırmalı sesli günlük","Tüm aksanlarda gölgeleme"],1],["Pro","Fiyat açılışta","",["Plus'taki her şey","Öncelikli tandem partner eşleşmesi","Ayrıntılı telaffuz raporları","Yeni dillere erken erişim"],0]],
+pop:"En popüler",
+faq:[["Polyvo ne zaman çıkıyor?","Uygulamayı şu an geliştiriyoruz. İlk davetler, kayıt sırasına göre bekleme listesindekilere gidecek."],["Hangi dilleri öğrenebilirim?","Önce İngilizce, her ülkeden öğrenciler için. Ardından başka diller gelecek; hangisinin önce geleceğine bekleme listesi de yön verecek."],["Ücretsiz mi?","Evet, günlük pratik içeren ücretsiz bir plan olacak. Plus ve Pro, Mia ile daha çok zaman ve ek özellikler sunar."],["Hiç bilmiyorum, bana uygun mu?","Evet. Mia A1'de yavaş ve basit konuşur, sakin modda düzeltme olmadan pratik yapabilirsin."],["E-postamla ne yapıyorsunuz?","Yalnızca Polyvo'nun açılışını haber vermek için kullanıyoruz. İstediğin an abonelikten çıkabilirsin, verini asla satmayız."]],
+lvOpts:["İngilizce seviyem (isteğe bağlı)","Başlangıç (A1)","Temel (A2)","Orta (B1)","Orta üstü (B2)","İleri (C1)","Uzman (C2)","Emin değilim"],
+natOpts:["Ana dilim (isteğe bağlı)","Türkçe","İspanyolca","Portekizce","Arapça","Çince","Japonca","Korece","Hintçe","Rusça","Almanca","Fransızca","İtalyanca","Endonezce","Vietnamca","Diğer"],
+ok:"Listedesin! Polyvo açıldığında sana e-posta göndereceğiz.",dup:"Zaten listedesin. Açılışta görüşürüz!",bad:"Lütfen geçerli bir e-posta adresi gir.",fail:"Bir şeyler ters gitti. Lütfen bir dakika sonra tekrar dene.",demo:"Önizleme: bu kayıt henüz kaydedilmiyor. Bekleme listesi bağlanınca kaydedilecek."
+}};
+const LV_CODES=["","A1","A2","B1","B2","C1","C2","unsure"];
+const NAT_CODES=["","tr","es","pt","ar","zh","ja","ko","hi","ru","de","fr","it","id","vi","other"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const EN={};document.querySelectorAll("[data-i]").forEach(e=>EN[e.dataset.i]=e.textContent);
+let lang="en";
+
+function render(l){
+lang=l;const d=T[l];
+document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;e.textContent=l==="en"?EN[k]:(d.s[k]||EN[k])});
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=l==="en"?"you@example.com":d.s.ph_);
+$("l-en").setAttribute("aria-pressed",l==="en");$("l-tr").setAttribute("aria-pressed",l==="tr");
+$("feat").innerHTML=d.feat.map(([i,h,p],n)=>`<div class="f${n===0?" big":""}"><svg viewBox="0 0 44 44" aria-hidden="true">${n===0?ICON.miaW:ICON[i]}</svg><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+$("climb").innerHTML=d.lv.map(([c,t],n)=>`<div class="step"><div class="col" style="height:${32+n*13.6}%"><b>${c}</b><span>${esc(t)}</span></div></div>`).join("");
+$("ticks").innerHTML=d.ticks.map(t=>`<li><svg style="color:var(--blue)"><use href="#ic-chk"/></svg><span>${esc(t)}</span></li>`).join("");
+$("cmpA").innerHTML=d.ca.map(t=>`<li>${esc(t)}</li>`).join("");
+$("cmpB").innerHTML=d.cb.map(t=>`<li>${esc(t)}</li>`).join("");
+$("planList").innerHTML=d.plans.map(([n,p,_,f,hi])=>`<div class="plan${hi?" hi":""}">${hi?`<span class="tag">${esc(d.pop)}</span>`:""}<h3>${n}</h3><div class="pr">${esc(p)}</div><ul>${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("faqList").innerHTML=d.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+const keepL=$("level1").value,keepN=$("native1").value;
+$("level1").innerHTML=d.lvOpts.map((o,i)=>`<option value="${LV_CODES[i]}">${esc(o)}</option>`).join("");
+$("native1").innerHTML=d.natOpts.map((o,i)=>`<option value="${NAT_CODES[i]}">${esc(o)}</option>`).join("");
+$("level1").value=keepL;$("native1").value=keepN;
+try{localStorage.setItem("polyvo-lang",l)}catch(e){}
+}
+let saved=null;try{saved=localStorage.getItem("polyvo-lang")}catch(e){}
+render(saved||((navigator.language||"").toLowerCase().startsWith("tr")?"tr":"en"));
+$("l-en").addEventListener("click",()=>render("en"));
+$("l-tr").addEventListener("click",()=>render("tr"));
+
+/* decorative bars */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$("wave").innerHTML=Array.from({length:18},(_,i)=>`<i style="animation-delay:${(i*0.07).toFixed(2)}s"></i>`).join("");
+$("d1").innerHTML=Array.from({length:24},(_,i)=>`<i style="height:${i%5===2||i>15?8:20+rnd()*50}%"></i>`).join("");
+$("d30").innerHTML=Array.from({length:24},()=>`<i style="height:${40+rnd()*60}%"></i>`).join("");
+
+/* waitlist */
+async function submit(form,msg){
+const fd=new FormData(form);const email=String(fd.get("email")||"").trim().toLowerCase();const d=T[lang];
+const show=(t,err)=>{msg.textContent=t;msg.className="msg on"+(err?" err":"")};
+if(fd.get("website"))return show(d.ok);
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return show(d.bad,true);
+const row={email,level:fd.get("level")||$("level1").value||null,native_language:fd.get("lang")||$("native1").value||null,ui_lang:lang,source:location.hash.slice(1)||"landing"};
+const btn=form.querySelector("button");btn.disabled=true;
+try{
+if(CONFIG.endpoint){const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...row,website:fd.get("website")||""})});
+if(r.status===409)show(d.dup);else if(r.ok){show(d.ok);form.reset()}else if(r.status===400)show(d.bad,true);else show(d.fail,true);return}
+if(!CONFIG.supabaseUrl){try{localStorage.setItem("polyvo-wl",email)}catch(e){}show(d.ok+" "+d.demo);form.reset();return}
+const r=await fetch(CONFIG.supabaseUrl+"/rest/v1/waitlist",{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,Prefer:"return=minimal"},body:JSON.stringify(row)});
+if(r.status===409)show(d.dup);else if(r.ok){show(d.ok);form.reset()}else show(d.fail,true);
+}catch(e){show(d.fail,true)}finally{btn.disabled=false}
+}
+for(const [f,m] of [["wl1","msg1"],["wl2","msg2"]])$(f).addEventListener("submit",e=>{e.preventDefault();submit($(f),$(m))});
+}
+</script>
+</body>
+</html>
