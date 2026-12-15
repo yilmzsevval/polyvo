@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { Button, Card, Muted, Toggle } from '@/components/ui';
 import { router } from 'expo-router';
 import { user } from '@/data/mock';
+import { PLAN_LABEL, usePlan } from '@/lib/plan';
 import { useSession } from '@/lib/session';
 import { isBackendConfigured, supabase } from '@/lib/supabase';
 import { colors, fonts, radius } from '@/theme';
@@ -14,6 +15,7 @@ const TIMES = ['08:00', '12:30', '20:00', '22:00'];
 // Reminders will be scheduled with expo-notifications in the next step.
 export default function Profile() {
   const { session } = useSession();
+  const { plan, managementURL } = usePlan();
   const [time, setTime] = useState('20:00');
   const [on, setOn] = useState({ daily: true, streak: true, review: true });
 
@@ -31,7 +33,7 @@ export default function Profile() {
         </View>
         <View>
           <Text style={styles.name}>{user.name}</Text>
-          <Muted>İngilizce · {user.level} · Free üye</Muted>
+          <Muted>İngilizce · {user.level} · {PLAN_LABEL[plan]} üye</Muted>
         </View>
       </View>
 
@@ -41,13 +43,29 @@ export default function Profile() {
         <Stat value={String(user.words)} label="kelime" />
       </View>
 
-      <View style={styles.plus}>
-        <Text style={styles.plusKicker}>POLYVO PLUS</Text>
-        <Text style={styles.plusTitle}>Daha çok konuş, reklamsız öğren</Text>
-        <Text style={styles.plusBody}>Günde 30 dk yapay zekâ konuşması · Tüm seviyeler · Grup kurma · Çevrimdışı ders</Text>
-        <Button label="7 gün ücretsiz dene" variant="inverse" />
-        <Text style={styles.plusFoot}>Pro: sınırsız konuşma ve canlı sesli odalar</Text>
-      </View>
+      {plan === 'pro' ? (
+        <Card style={{ gap: 6 }}>
+          <Text style={styles.rowName}>Polyvo Pro üyesisin</Text>
+          <Muted>Mia ile günde 20 dakika, en doğal sohbet modeli.</Muted>
+          {managementURL ? <Button label="Aboneliği yönet" variant="secondary" onPress={() => Linking.openURL(managementURL)} /> : null}
+        </Card>
+      ) : (
+        <View style={styles.plus}>
+          <Text style={styles.plusKicker}>{plan === 'plus' ? "PRO'YA GEÇ" : 'POLYVO PLUS'}</Text>
+          <Text style={styles.plusTitle}>{plan === 'plus' ? 'Daha doğal Mia, günde 20 dakika' : 'Mia ile daha çok konuş'}</Text>
+          <Text style={styles.plusBody}>
+            {plan === 'plus'
+              ? 'Kendi senaryonu yaz · Telaffuz analizi · Haftalık hata raporu'
+              : 'Günde 10 dk Mia · Tüm senaryolar · Sınırsız hata defteri · Üç aksan'}
+          </Text>
+          <Button label={plan === 'plus' ? "Pro'yu incele" : 'Planları gör'} variant="inverse" onPress={() => router.push('/paywall')} />
+          {plan === 'plus' && managementURL ? (
+            <Text style={styles.plusFoot} onPress={() => Linking.openURL(managementURL)}>Aboneliği yönet</Text>
+          ) : (
+            <Text style={styles.plusFoot}>Plus yıllık 34,99 $ · Pro: günde 20 dk ve daha doğal Mia</Text>
+          )}
+        </View>
+      )}
 
       <Text style={styles.section}>Hatırlatmalar</Text>
       <View style={styles.times}>

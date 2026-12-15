@@ -1,0 +1,8 @@
+# Used by `npx supabase functions deploy`. Both functions check the caller themselves.
+project_id = "polyvo"
+
+[functions.mia]
+verify_jwt = false
+
+[functions.revenuecat-webhook]
+verify_jwt = false
