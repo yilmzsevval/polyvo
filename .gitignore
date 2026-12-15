@@ -42,3 +42,6 @@ yarn-error.*
 
 # secrets
 .env
+
+# local env overrides (may hold secrets)
+.env*.local
