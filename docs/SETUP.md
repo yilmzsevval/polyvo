@@ -63,4 +63,4 @@ npx expo start
 - Grupların ve grup sohbetinin Supabase'e bağlanması (tablolar hazır)
 - Sesli günlük kaydı (expo-audio) ve telaffuz puanı
 - Hatırlatmalar (expo-notifications)
-- Abonelikler: Free / Plus / Pro (RevenueCat) ve Free plan konuşma süresi sınırı
+- Abonelikler ve test sürümleri: bkz. [BETA.md](BETA.md)
