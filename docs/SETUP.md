@@ -6,12 +6,12 @@ Uygulama ayarsız da açılır: `.env` yoksa **demo modunda** örnek verilerle �
 
 1. [supabase.com](https://supabase.com) üzerinde ücretsiz hesap aç, **New project** de. Bölge olarak Avrupa (ör. Frankfurt) seç.
 2. Sol menüden **SQL Editor** aç, `supabase/migrations/0001_init.sql` dosyasının tamamını yapıştır, **Run** de. Tablolar, güvenlik kuralları ve ses dosyaları için depolama alanı kurulur.
-3. **Project Settings › API** sayfasından iki değeri kopyala ve proje klasöründe `.env` dosyası oluştur (`.env.example` örneğine bak):
+3. Proje adresi ve herkese açık (publishable) anahtar `.env` dosyasına yazıldı (Polyvo projesi: `uuzxbfbonvrjulojrpwb`). Başka bir Supabase projesine geçersen **Project Settings › API Keys** sayfasından iki değeri alıp `.env` içinde değiştir:
    ```
    EXPO_PUBLIC_SUPABASE_URL=...
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=...
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
    ```
-   Bu iki değer herkese açık olabilir; veriyi satır bazlı güvenlik kuralları korur.
+   Bu iki değer herkese açık olabilir; veriyi satır bazlı güvenlik kuralları korur. **Secret / service_role** anahtarı ve Anthropic anahtarı bu dosyaya asla girmez.
 
 ## 2. Giriş yöntemleri
 
