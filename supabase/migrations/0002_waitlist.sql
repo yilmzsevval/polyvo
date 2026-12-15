@@ -18,3 +18,6 @@ drop policy if exists "anyone can join waitlist" on public.waitlist;
 create policy "anyone can join waitlist" on public.waitlist
   for insert to anon, authenticated with check (true);
 -- no select/update/delete policies: sign-ups are private.
+
+-- Explicit grant (do not rely on default privileges for the anon role).
+grant insert on public.waitlist to anon, authenticated;

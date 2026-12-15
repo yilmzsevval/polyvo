@@ -293,7 +293,7 @@ footer svg{height:26px;width:auto}
 /* Waitlist backend. endpoint: PHP script on the same host (waitlist.php, for cPanel hosting).
    Or leave endpoint empty and fill supabaseUrl + supabaseAnonKey (table public.waitlist).
    All empty = preview mode, nothing is saved. */
-const CONFIG={endpoint:"waitlist.php",supabaseUrl:"",supabaseAnonKey:""};
+const CONFIG={endpoint:"",supabaseUrl:"https://uuzxbfbonvrjulojrpwb.supabase.co",supabaseAnonKey:"sb_publishable_gOhDFtDWv-pzEh0QyzOIAg_FXDQ2jXQ"};
 
 const ICON={
 miaW:'<circle cx="22" cy="22" r="22" fill="#fff"/><rect x="14" y="18" width="3" height="8" rx="1.5" fill="#1D64D8"/><rect x="20.5" y="13" width="3" height="18" rx="1.5" fill="#1D64D8"/><rect x="27" y="16" width="3" height="12" rx="1.5" fill="#1D64D8"/>',
@@ -385,7 +385,7 @@ try{
 if(CONFIG.endpoint){const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...row,website:fd.get("website")||""})});
 if(r.status===409)show(d.dup);else if(r.ok){show(d.ok);form.reset()}else if(r.status===400)show(d.bad,true);else show(d.fail,true);return}
 if(!CONFIG.supabaseUrl){try{localStorage.setItem("polyvo-wl",email)}catch(e){}show(d.ok+" "+d.demo);form.reset();return}
-const r=await fetch(CONFIG.supabaseUrl+"/rest/v1/waitlist",{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,Prefer:"return=minimal"},body:JSON.stringify(row)});
+const r=await fetch(CONFIG.supabaseUrl+"/rest/v1/waitlist",{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.supabaseAnonKey,Prefer:"return=minimal"},body:JSON.stringify(row)});
 if(r.status===409)show(d.dup);else if(r.ok){show(d.ok);form.reset()}else show(d.fail,true);
 }catch(e){show(d.fail,true)}finally{btn.disabled=false}
 }

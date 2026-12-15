@@ -23,7 +23,13 @@ and protects it with an `.htaccess` deny rule. Check that
 
 Needs PHP 8.0 or newer (cPanel → **Select PHP Version**).
 
-## Using Supabase instead
+## Waitlist storage (current: Supabase)
+
+The page now saves sign-ups to the Polyvo Supabase project (`public.waitlist`).
+Upload only `index.html` and `favicon.png`; `waitlist.php` is not needed.
+To switch back to the CSV file on PHP hosting, set `CONFIG.endpoint` to `"waitlist.php"`.
+
+## Using Supabase (setup)
 
 Run `supabase/migrations/0002_waitlist.sql`, then in `index.html` set
 `CONFIG.endpoint` to `""` and fill `supabaseUrl` and `supabaseAnonKey`.
