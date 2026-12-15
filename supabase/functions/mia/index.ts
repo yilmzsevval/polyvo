@@ -53,13 +53,29 @@ const cors = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+/** Public client key: legacy SUPABASE_ANON_KEY, or the first key in SUPABASE_PUBLISHABLE_KEYS (new API keys). */
+function publicKey(): string {
+  const anon = Deno.env.get('SUPABASE_ANON_KEY');
+  if (anon) return anon;
+  const raw = Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') ?? Deno.env.get('SUPABASE_PUBLISHABLE_KEY') ?? '';
+  try {
+    const parsed = JSON.parse(raw);
+    if (typeof parsed === 'string') return parsed;
+    const first = Array.isArray(parsed) ? parsed[0] : Object.values(parsed ?? {})[0];
+    if (typeof first === 'string') return first;
+  } catch {
+    // not JSON: a plain key
+  }
+  return raw;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
 
   const auth = req.headers.get('Authorization');
   if (!auth) return json({ error: 'not signed in' }, 401);
 
-  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, publicKey(), {
     global: { headers: { Authorization: auth } },
   });
   const { data: userData } = await supabase.auth.getUser();
